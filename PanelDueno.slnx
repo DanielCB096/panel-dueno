@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PanelDueno/PanelDueno.csproj" />
+    <Project Path="src/PanelDueno.Logic/PanelDueno.Logic.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PanelDueno.Tests/PanelDueno.Tests.csproj" />
+  </Folder>
+</Solution>

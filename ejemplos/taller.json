@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "product": "taller",
+  "appVersion": "0.4.1",
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T13:09:53.161476-06:00",
+  "installId": "",
+  "license": {
+    "hasLicense": true,
+    "level": "Licensed",
+    "customer": "Taller El Rayo",
+    "licenseId": "T-001",
+    "supportUntil": "2028-01-04",
+    "trialDaysRemaining": 0,
+    "showWarning": false
+  },
+  "lastBackup": {
+    "path": "C:\\datos\\respaldos\\ejemplo.db",
+    "bytes": 86016,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "verified": true,
+    "createdAt": "2026-11-29T13:09:53.161476-06:00"
+  },
+  "warnings": [],
+  "notes": ""
+}

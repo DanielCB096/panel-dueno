@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "product": "centrofit",
+  "appVersion": "1.2.0",
+  "schemaVersion": 0,
+  "generatedAt": "2026-11-30T13:09:53.161476-06:00",
+  "installId": "",
+  "license": {
+    "hasLicense": true,
+    "level": "Licensed",
+    "customer": "Centro Fit Norte",
+    "licenseId": "C-014",
+    "supportUntil": "2028-01-04",
+    "trialDaysRemaining": 0,
+    "showWarning": false
+  },
+  "lastBackup": null,
+  "warnings": [
+    "Sin respaldo de SQL Server configurado."
+  ],
+  "notes": ""
+}

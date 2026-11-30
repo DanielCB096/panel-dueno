@@ -1,0 +1,122 @@
+<Window x:Class="PanelDueno.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Panel del dueño"
+        Height="720" Width="1040"
+        MinHeight="560" MinWidth="820"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F8"
+        FontFamily="Segoe UI">
+    <Grid Margin="28,22,28,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel DockPanel.Dock="Left">
+                <TextBlock Text="Panel del dueño" FontSize="28" FontWeight="SemiBold" Foreground="#1F2328" />
+                <TextBlock x:Name="DirectoryText" FontSize="12" Foreground="#6B7280" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="RefreshButton" Content="Actualizar" Click="Refresh_Click" Padding="16,8" Margin="0,0,8,0" />
+                <Button x:Name="ChooseButton" Content="Elegir carpeta…" Click="Choose_Click" Padding="16,8" Margin="0,0,8,0" />
+                <Button x:Name="CopyButton" Content="Copiar diagnóstico" Click="Copy_Click" Padding="16,8" />
+            </StackPanel>
+        </DockPanel>
+
+        <Border x:Name="GlobalBanner" Grid.Row="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,18" Background="#EDEEF2">
+            <DockPanel>
+                <Border x:Name="GlobalDot" DockPanel.Dock="Left" Width="14" Height="14" CornerRadius="7" Background="#5F6368" Margin="0,4,14,0" VerticalAlignment="Top" />
+                <StackPanel>
+                    <TextBlock x:Name="GlobalTitle" FontSize="19" FontWeight="SemiBold" Foreground="#1F2328" Text="Sin información" />
+                    <TextBlock x:Name="GlobalDetail" FontSize="13" Foreground="#4B5563" Margin="0,4,0,0" TextWrapping="Wrap" Text="Ningún producto publicó su estado." />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="Cards">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="300" Margin="0,0,14,14" Padding="18" Background="White"
+                                BorderBrush="#E3E6EA" BorderThickness="1" CornerRadius="12">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" Foreground="#1F2328" TextWrapping="Wrap" />
+
+                                <Border Background="{Binding BadgeBackground}" CornerRadius="10" Padding="8,3" HorizontalAlignment="Left" Margin="0,7,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="8" Height="8" CornerRadius="4" Background="{Binding LevelBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding LevelTitle}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding LevelBrush}" />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="{Binding VersionText}" FontSize="12" Foreground="#6B7280" Margin="0,7,0,0" />
+
+                                <Border Height="1" Background="#EEF0F3" Margin="0,12,0,12" />
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="86" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Licencia" FontSize="12" Foreground="#6B7280" Margin="0,0,0,7" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding LicenseText}" FontSize="12" Foreground="#1F2328" TextWrapping="Wrap" Margin="0,0,0,7" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Respaldo" FontSize="12" Foreground="#6B7280" Margin="0,0,0,7" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding BackupText}" FontSize="12" Foreground="#1F2328" TextWrapping="Wrap" Margin="0,0,0,7" />
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Actualizado" FontSize="12" Foreground="#6B7280" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding UpdatedText}" FontSize="12" Foreground="#1F2328" TextWrapping="Wrap" />
+                                </Grid>
+
+                                <TextBlock Text="{Binding LevelDetail}" FontSize="12" Foreground="#4B5563" TextWrapping="Wrap" Margin="0,12,0,0" />
+
+                                <StackPanel Visibility="{Binding ActionsVisibility}" Margin="0,10,0,0">
+                                    <TextBlock Text="Qué hacer" FontSize="11" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,0,0,4" />
+                                    <ItemsControl ItemsSource="{Binding Actions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" FontSize="12" Foreground="#1F2328" TextWrapping="Wrap" Margin="0,0,0,3" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <StackPanel Visibility="{Binding WarningsVisibility}" Margin="0,10,0,0">
+                                    <TextBlock Text="Avisos" FontSize="11" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,0,0,4" />
+                                    <ItemsControl ItemsSource="{Binding Warnings}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" FontSize="12" Foreground="#4B5563" TextWrapping="Wrap" Margin="0,0,0,3" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <DockPanel Grid.Row="3" Margin="0,6,0,0">
+            <TextBlock x:Name="UpdatedText" DockPanel.Dock="Left" FontSize="11" Foreground="#6B7280" VerticalAlignment="Center" />
+            <TextBlock DockPanel.Dock="Right" HorizontalAlignment="Right" FontSize="11" Foreground="#6B7280"
+                       Text="Solo lectura · no abre bases de datos ni usa internet" VerticalAlignment="Center" />
+        </DockPanel>
+    </Grid>
+</Window>
