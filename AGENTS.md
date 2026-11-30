@@ -15,6 +15,7 @@
 - El contrato de salud vive en `third_party/sistema-maestro-core` (submódulo);
   no lo dupliques aquí.
 - Agregar un producto exige sumarlo a `PanelLoader.KnownProducts` y a sus pruebas.
+- El paquete de soporte no debe incluir clientes, folios, rutas locales ni ventas.
 - Antes de commit: `dotnet test PanelDueno.slnx -c Release` y
   `dotnet build src/PanelDueno/PanelDueno.csproj -c Release` en verde.
 
@@ -27,4 +28,4 @@
 
 ## Estado
 
-0.2.0 — POSale, Centro Fit, Taller y Estilo Maestro. Pendiente MSI, icono, firma y piloto.
+0.3.0 — cuatro productos y paquete de soporte saneado. Pendiente MSI, icono, firma y piloto.

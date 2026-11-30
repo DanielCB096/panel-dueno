@@ -23,6 +23,8 @@ Solo lee los reportes `health.json` que cada producto publica en:
 - Avisos y qué hacer, en pasos concretos.
 - Botón **Copiar diagnóstico**: texto para soporte sin clientes, folios, rutas
   ni datos del negocio.
+- Botón **Paquete de soporte**: ZIP con la salud saneada de cada producto,
+  diagnóstico y datos del equipo; se guarda en `Escritorio\SistemaMaestro-soporte`.
 
 ## Reglas del semáforo
 
@@ -87,7 +89,7 @@ ejemplos/              reportes ficticios para probar la interfaz
 
 ## Estado
 
-**0.2.0** — cuatro productos: POSale, Centro Fit, Taller y Estilo Maestro.
+**0.3.0** — cuatro productos y paquete de soporte saneado (ZIP).
 Pendiente: instalador MSI, icono, firma de código y piloto con 3 dueños.
 
 ## Privacidad

@@ -23,7 +23,8 @@
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <Button x:Name="RefreshButton" Content="Actualizar" Click="Refresh_Click" Padding="16,8" Margin="0,0,8,0" />
                 <Button x:Name="ChooseButton" Content="Elegir carpeta…" Click="Choose_Click" Padding="16,8" Margin="0,0,8,0" />
-                <Button x:Name="CopyButton" Content="Copiar diagnóstico" Click="Copy_Click" Padding="16,8" />
+                <Button x:Name="CopyButton" Content="Copiar diagnóstico" Click="Copy_Click" Padding="16,8" Margin="0,0,8,0" />
+                <Button x:Name="PackageButton" Content="Paquete de soporte" Click="Package_Click" Padding="16,8" />
             </StackPanel>
         </DockPanel>
 

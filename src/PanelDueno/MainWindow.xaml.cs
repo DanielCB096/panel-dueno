@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
@@ -83,6 +84,42 @@ public partial class MainWindow : Window
             PanelSettings.Save(_directory);
             Refresh();
         }
+    }
+
+    private void Package_Click(object sender, RoutedEventArgs e)
+    {
+        if (_snapshot is null) return;
+
+        var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+        var directory = Path.Combine(
+            string.IsNullOrWhiteSpace(desktop) ? Path.GetTempPath() : desktop,
+            "SistemaMaestro-soporte");
+        var version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
+
+        var result = SupportPackage.Create(_snapshot, directory, version, DateTimeOffset.Now);
+        if (!result.Ok)
+        {
+            MessageBox.Show(this, "No se pudo crear el paquete: " + result.Error,
+                "Paquete de soporte", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        try
+        {
+            Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{result.Path}\"")
+            {
+                UseShellExecute = true,
+            });
+        }
+        catch
+        {
+            // Si no se abre el explorador, la ruta se muestra igual.
+        }
+
+        MessageBox.Show(this,
+            "Paquete creado:\n" + result.Path +
+            "\n\nNo incluye clientes, ventas, folios ni rutas locales.",
+            "Paquete de soporte", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void Copy_Click(object sender, RoutedEventArgs e)

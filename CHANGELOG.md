@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+- Paquete de soporte en ZIP: salud saneada por producto, diagnóstico y equipo.
+- Sin clientes, folios de licencia, rutas locales ni ventas.
+- Botón en la ventana; guarda en `Escritorio\SistemaMaestro-soporte`.
+- 11 pruebas.
+
+
 ## 0.2.0 — 2026-11-30
 
 - Agrega Estilo Maestro (barberías y estéticas) a los productos vigilados.
