@@ -1,7 +1,7 @@
 # Panel del dueño
 
 App de escritorio Windows, **de solo lectura**, que muestra en una sola pantalla
-el estado de POSale, Centro Fit y Taller & Servicio Express.
+el estado de POSale, Centro Fit, Taller & Servicio Express y Estilo Maestro.
 
 No abre bases de datos, no llama a las APIs de los productos y no usa internet.
 Solo lee los reportes `health.json` que cada producto publica en:
@@ -10,7 +10,8 @@ Solo lee los reportes `health.json` que cada producto publica en:
 %ProgramData%\SistemaMaestro\health\
 ├── posale.json
 ├── centrofit.json
-└── taller.json
+├── taller.json
+└── estilo.json
 ```
 
 ## Qué muestra
@@ -86,7 +87,7 @@ ejemplos/              reportes ficticios para probar la interfaz
 
 ## Estado
 
-**0.1.0** — MVP de escritorio con lectura, semáforo, tarjetas y diagnóstico.
+**0.2.0** — cuatro productos: POSale, Centro Fit, Taller y Estilo Maestro.
 Pendiente: instalador MSI, icono, firma de código y piloto con 3 dueños.
 
 ## Privacidad

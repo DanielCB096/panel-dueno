@@ -25,7 +25,7 @@ public sealed class PanelLoaderTests : IDisposable
     {
         var snapshot = PanelLoader.Load(_directory, Now);
 
-        Assert.Equal(3, snapshot.Products.Count);
+        Assert.Equal(4, snapshot.Products.Count);
         Assert.All(snapshot.Products, p => Assert.Equal(HealthPanelLevel.Gray, p.Evaluation.Level));
         Assert.Equal(HealthPanelLevel.Gray, snapshot.Overall);
     }
@@ -42,6 +42,18 @@ public sealed class PanelLoaderTests : IDisposable
         Assert.Equal(HealthPanelLevel.Green, taller.Evaluation.Level);
         Assert.Equal("0.4.1", taller.Version);
         Assert.Equal(HealthPanelLevel.Green, snapshot.Overall);
+    }
+
+    [Fact]
+    public void EstiloSeMuestraConSuNombre()
+    {
+        Write("estilo", Report("estilo", backup: Now.AddDays(-1)));
+
+        var snapshot = PanelLoader.Load(_directory, Now);
+        var estilo = snapshot.Products.Single(p => p.Product == "estilo");
+
+        Assert.Equal("Estilo Maestro", estilo.Name);
+        Assert.Equal(HealthPanelLevel.Green, estilo.Evaluation.Level);
     }
 
     [Fact]

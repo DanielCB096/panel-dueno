@@ -83,7 +83,7 @@ public sealed record PanelSnapshot(
 /// </summary>
 public static class PanelLoader
 {
-    public static readonly string[] KnownProducts = ["posale", "centrofit", "taller"];
+    public static readonly string[] KnownProducts = ["posale", "centrofit", "taller", "estilo"];
 
     public static string DefaultDirectory =>
         Path.Combine(
@@ -96,6 +96,7 @@ public static class PanelLoader
         "posale" => "POSale",
         "centrofit" => "Centro Fit",
         "taller" => "Taller & Servicio Express",
+        "estilo" => "Estilo Maestro",
         _ => product
     };
 

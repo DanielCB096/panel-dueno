@@ -14,6 +14,7 @@
   en SistemaMaestro.
 - El contrato de salud vive en `third_party/sistema-maestro-core` (submódulo);
   no lo dupliques aquí.
+- Agregar un producto exige sumarlo a `PanelLoader.KnownProducts` y a sus pruebas.
 - Antes de commit: `dotnet test PanelDueno.slnx -c Release` y
   `dotnet build src/PanelDueno/PanelDueno.csproj -c Release` en verde.
 
@@ -26,4 +27,4 @@
 
 ## Estado
 
-0.1.0 — MVP de escritorio. Pendiente MSI, icono, firma y piloto con 3 dueños.
+0.2.0 — POSale, Centro Fit, Taller y Estilo Maestro. Pendiente MSI, icono, firma y piloto.

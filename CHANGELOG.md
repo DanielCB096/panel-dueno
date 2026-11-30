@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30
+
+- Agrega Estilo Maestro (barberías y estéticas) a los productos vigilados.
+- Tarjetas más angostas y ventana más ancha para cuatro productos.
+- 9 pruebas.
+
+
 ## 0.1.0 — 2026-11-30
 
 - Ventana WPF de solo lectura con semáforo global y tarjeta por producto.
